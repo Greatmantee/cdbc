@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christ Delegates Bible Church — Power Liberation Centre</title>
+<meta name="description" content="Christ Delegates Bible Church, Power Liberation Centre — a place of faith, worship and transformation in Opete, Delta State.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ivory:#FAF9F6;
+    --ivory-2:#F3F1EA;
+    --burgundy:#651B32;
+    --burgundy-soft:rgba(101,27,50,.08);
+    --blue:#102A63;
+    --blue-soft:rgba(16,42,99,.06);
+    --gold:#C9A227;
+    --ink:#171717;
+    --muted:#6E6A63;
+    --line:rgba(23,23,23,.12);
+    --line-soft:rgba(23,23,23,.07);
+    --maxw:1200px;
+    --pad:clamp(1.25rem,5vw,4rem);
+    --sp:clamp(4.5rem,10vw,8.5rem);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  body{
+    font-family:"Instrument Sans",system-ui,sans-serif;
+    background:var(--ivory);
+    color:var(--ink);
+    line-height:1.65;
+    font-size:clamp(1rem,.55vw + .9rem,1.075rem);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,h4{font-family:"Fraunces",Georgia,serif;font-weight:500;line-height:1.08;letter-spacing:-.015em}
+
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+  .section{padding-block:var(--sp)}
+
+  .eyebrow{
+    font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--burgundy);display:inline-flex;align-items:center;gap:.7rem;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--gold)}
+  .eyebrow--blue{color:var(--blue)}
+
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+
+  .skip{position:absolute;left:-999px;top:0;background:var(--blue);color:#fff;padding:.6rem 1rem;z-index:100}
+  .skip:focus{left:1rem;top:1rem}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+    font-family:"Instrument Sans",sans-serif;font-size:.9rem;font-weight:600;letter-spacing:.01em;
+    padding:.85rem 1.5rem;border:1px solid transparent;cursor:pointer;
+    transition:transform .25s ease,background .25s ease,color .25s ease,border-color .25s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn--primary{background:var(--burgundy);color:var(--ivory)}
+  .btn--primary:hover{background:#54142a}
+  .btn--ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn--ghost:hover{border-color:var(--ink)}
+  .btn--light{background:transparent;color:var(--ivory);border-color:rgba(250,249,246,.35)}
+  .btn--light:hover{border-color:var(--ivory);background:rgba(250,249,246,.06)}
+  .btn--solid-light{background:var(--ivory);color:var(--burgundy)}
+
+  .link-more{
+    display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.92rem;
+    color:var(--burgundy);border-bottom:1px solid transparent;padding-bottom:2px;
+    transition:gap .25s ease,border-color .25s ease;width:fit-content;
+  }
+  .link-more:hover{gap:.85rem;border-color:var(--burgundy)}
+  .link-more svg{transition:transform .25s ease}
+  .link-more:hover svg{transform:translateX(3px)}
+
+  /* ---------- header ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(250,249,246,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .brand{display:flex;align-items:center;gap:.85rem}
+  .brand__mark{width:40px;height:40px;flex:none}
+  .brand__txt{display:flex;flex-direction:column;line-height:1.1}
+  .brand__name{font-family:"Fraunces",serif;font-weight:600;font-size:1.02rem;letter-spacing:-.01em}
+  .brand__sub{font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .nav__links{display:flex;align-items:center;gap:2.1rem;list-style:none}
+  .nav__links a{font-size:.9rem;font-weight:500;color:var(--muted);position:relative;padding:.2rem 0;transition:color .2s ease}
+  .nav__links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--burgundy);transition:width .25s ease}
+  .nav__links a:hover{color:var(--ink)}
+  .nav__links a:hover::after{width:100%}
+  .nav__right{display:flex;align-items:center;gap:1.1rem}
+  .nav__toggle{display:none;background:none;border:0;cursor:pointer;flex-direction:column;gap:5px;padding:.4rem}
+  .nav__toggle span{width:24px;height:1.5px;background:var(--ink);transition:transform .3s ease,opacity .3s ease}
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:clamp(2.5rem,5vw,4.5rem);padding-bottom:0}
+  .hero__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+  .hero__label{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--blue);font-weight:600;margin-bottom:1.4rem}
+  .hero__title{font-size:clamp(.78rem,.4vw + .7rem,.85rem);letter-spacing:.18em;text-transform:uppercase;color:var(--burgundy);font-family:"Instrument Sans",sans-serif;font-weight:600;margin-bottom:.35rem}
+  .hero h1{font-size:clamp(2.5rem,5.4vw,4.15rem);margin:.6rem 0 1.5rem;max-width:15ch}
+  .hero h1 em{font-style:italic;color:var(--burgundy)}
+  .hero__copy{color:var(--muted);max-width:44ch;font-size:1.075rem}
+  .hero__cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.2rem}
+
+  /* refined photo placeholder — the signature element */
+  .ph{
+    position:relative;background:
+      linear-gradient(135deg,var(--ivory-2),#fff 55%,var(--ivory-2));
+    border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
+  .ph::before{
+    content:"";position:absolute;inset:14px;border:1px solid var(--line-soft);pointer-events:none;
+  }
+  .ph::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:repeating-linear-gradient(135deg,transparent 0 22px,rgba(101,27,50,.025) 22px 23px);
+  }
+  .ph__inner{position:relative;text-align:center;padding:1.5rem;z-index:1}
+  .ph__crest{width:46px;height:46px;margin:0 auto .9rem;color:var(--burgundy);opacity:.55}
+  .ph__cap{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .ph--portrait{aspect-ratio:4/5}
+  .ph--wide{aspect-ratio:16/10}
+  .ph--square{aspect-ratio:1}
+  .ph--video{aspect-ratio:16/9}
+
+  /* schedule strip */
+  .strip{margin-top:clamp(3rem,7vw,5rem);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .strip__grid{display:grid;grid-template-columns:repeat(3,1fr)}
+  .strip__col{padding:1.9rem clamp(1rem,2vw,2rem);border-left:1px solid var(--line-soft)}
+  .strip__col:first-child{border-left:0}
+  .strip__day{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--burgundy);font-weight:600;margin-bottom:.4rem}
+  .strip__time{font-family:"Fraunces",serif;font-size:1.15rem;color:var(--ink)}
+  .strip__time span{color:var(--muted);font-size:.82rem;font-family:"Instrument Sans",sans-serif;display:block;margin-top:.15rem;letter-spacing:.02em}
+
+  /* ---------- welcome ---------- */
+  .welcome__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2.5rem,6vw,5rem);align-items:center}
+  .welcome h2{font-size:clamp(2rem,3.6vw,2.9rem);margin:1.1rem 0 1.4rem;max-width:16ch}
+  .welcome p{color:var(--muted);max-width:50ch;margin-bottom:1rem}
+  .welcome .link-more{margin-top:1rem}
+
+  /* ---------- section head ---------- */
+  .shead{max-width:52ch;margin-bottom:clamp(2.5rem,5vw,3.8rem)}
+  .shead h2{font-size:clamp(2rem,3.6vw,2.9rem);margin:1rem 0 .8rem}
+  .shead p{color:var(--muted)}
+  .shead--center{margin-inline:auto;text-align:center}
+  .shead--center .eyebrow{justify-content:center}
+
+  /* ---------- gatherings ---------- */
+  .gather{background:var(--ivory-2)}
+  .gather__grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+  .gather__item{padding:2.2rem 1.6rem 2.4rem;border-left:1px solid var(--line-soft);border-bottom:1px solid var(--line);transition:background .3s ease}
+  .gather__item:first-child{border-left:0}
+  .gather__item:hover{background:#fff}
+  .gather__day{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--blue);font-weight:600;margin-bottom:1rem}
+  .gather__title{font-family:"Fraunces",serif;font-size:1.35rem;margin-bottom:.55rem}
+  .gather__time{color:var(--muted);font-size:.92rem}
+
+  /* ---------- experience ---------- */
+  .exp__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1.5rem,3vw,2.5rem)}
+  .exp__item .ph{margin-bottom:1.4rem}
+  .exp__num{font-size:.72rem;letter-spacing:.2em;color:var(--gold);font-weight:600}
+  .exp__title{font-family:"Fraunces",serif;font-size:1.45rem;margin:.6rem 0 .5rem}
+  .exp__desc{color:var(--muted);max-width:38ch}
+
+  /* ---------- sermon ---------- */
+  .sermon{background:var(--blue);color:var(--ivory)}
+  .sermon .eyebrow{color:var(--gold)}
+  .sermon .eyebrow::before{background:var(--gold)}
+  .sermon .ph{
+    background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+    border-color:rgba(250,249,246,.16);
+  }
+  .sermon .ph::before{border-color:rgba(250,249,246,.1)}
+  .sermon .ph::after{background-image:repeating-linear-gradient(135deg,transparent 0 22px,rgba(201,162,39,.05) 22px 23px)}
+  .sermon .ph__crest{color:var(--gold);opacity:.7}
+  .sermon .ph__cap{color:rgba(250,249,246,.6)}
+  .sermon__feat{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(2rem,4vw,3.5rem);align-items:center}
+  .sermon__meta h3{font-size:clamp(1.7rem,2.6vw,2.3rem);color:var(--ivory);margin:1.2rem 0 1rem;max-width:16ch}
+  .sermon__by{color:rgba(250,249,246,.68);font-size:.95rem;margin-bottom:.3rem}
+  .sermon__by strong{color:var(--ivory);font-weight:600}
+  .sermon__cta{margin-top:1.8rem}
+  .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2}
+  .play span{width:66px;height:66px;border-radius:50%;background:rgba(250,249,246,.12);border:1px solid rgba(250,249,246,.3);display:flex;align-items:center;justify-content:center;color:var(--ivory);transition:background .25s ease,transform .25s ease}
+  .sermon__feat .ph:hover .play span{background:var(--gold);color:var(--blue);transform:scale(1.05)}
+  .recent{margin-top:clamp(3rem,6vw,4.5rem);border-top:1px solid rgba(250,249,246,.16);display:grid;grid-template-columns:repeat(3,1fr)}
+  .recent__item{padding:1.8rem 1.5rem 1.8rem 0;border-right:1px solid rgba(250,249,246,.12)}
+  .recent__item:last-child{border-right:0}
+  .recent__date{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:.6rem}
+  .recent__t{font-family:"Fraunces",serif;font-size:1.15rem;color:var(--ivory);margin-bottom:.35rem}
+  .recent__s{color:rgba(250,249,246,.6);font-size:.85rem}
+
+  /* ---------- pastor ---------- */
+  .pastor__grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2.5rem,6vw,5rem);align-items:center}
+  .pastor__name{font-size:clamp(2rem,3.6vw,2.9rem);margin:1.1rem 0 .3rem}
+  .pastor__role{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--burgundy);font-weight:600;margin-bottom:1.6rem}
+  .pastor p{color:var(--muted);max-width:48ch;margin-bottom:1.1rem}
+
+  /* ---------- visit ---------- */
+  .visit{background:var(--ivory-2)}
+  .visit__grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(2.5rem,5vw,4rem);align-items:center}
+  .visit h2{font-size:clamp(2rem,3.6vw,2.9rem);margin:1rem 0 1.4rem;max-width:14ch}
+  .visit address{font-style:normal;color:var(--muted);line-height:1.9;margin-bottom:1.8rem}
+  .visit address strong{color:var(--ink);font-weight:600;font-family:"Fraunces",serif;font-size:1.1rem;display:block;margin-bottom:.4rem}
+  .visit__cta{display:flex;flex-wrap:wrap;gap:.8rem}
+  .map{aspect-ratio:16/12;border:1px solid var(--line);filter:grayscale(.35) contrast(.95)}
+  .map iframe{width:100%;height:100%;border:0;display:block}
+
+  /* ---------- give online ---------- */
+  .give__banner{
+    background:var(--burgundy);color:var(--ivory);position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:space-between;gap:clamp(1.5rem,4vw,3rem);
+    padding:clamp(2.2rem,5vw,3.4rem) clamp(1.6rem,4vw,3.6rem);
+  }
+  .give__banner::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold)}
+  .give__banner-eyebrow{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--gold);display:block;margin-bottom:.7rem}
+  .give__banner-title{font-family:"Fraunces",serif;font-weight:500;color:var(--ivory);font-size:clamp(1.5rem,2.9vw,2.25rem);line-height:1.12;max-width:20ch}
+  .give__banner-btn{
+    flex:none;display:inline-flex;align-items:center;gap:.65rem;cursor:pointer;
+    background:var(--gold);color:var(--ink);border:0;
+    font-family:"Instrument Sans",sans-serif;font-size:.9rem;font-weight:600;letter-spacing:.01em;
+    padding:.95rem 1.7rem;transition:transform .25s ease,background .25s ease;
+  }
+  .give__banner-btn:hover{transform:translateY(-2px);background:#d8b02f}
+  .give__banner-btn svg{transition:transform .25s ease}
+  .give__banner-btn:hover svg{transform:translateX(3px)}
+
+  /* giving modal */
+  .give-modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:clamp(1rem,4vw,2rem);opacity:0;transition:opacity .25s ease}
+  .give-modal[hidden]{display:none}
+  .give-modal.open{opacity:1}
+  .give-modal__backdrop{position:absolute;inset:0;background:rgba(23,23,23,.55);backdrop-filter:blur(2px)}
+  .give-modal__panel{position:relative;background:var(--ivory);border:1px solid var(--line);width:100%;max-width:780px;max-height:90vh;overflow:auto;padding:clamp(1.8rem,4vw,3rem);transform:translateY(10px);transition:transform .25s ease}
+  .give-modal.open .give-modal__panel{transform:none}
+  .give-modal__close{position:absolute;top:1rem;right:1rem;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid var(--line);color:var(--ink);cursor:pointer;transition:border-color .2s ease}
+  .give-modal__close:hover{border-color:var(--ink)}
+  .give-modal__title{font-size:clamp(1.7rem,3vw,2.3rem);margin:.9rem 0 .6rem}
+  .give-modal__sub{color:var(--muted);max-width:52ch;margin-bottom:clamp(1.8rem,4vw,2.4rem)}
+  @media (prefers-reduced-motion:reduce){.give-modal,.give-modal__panel{transition:none}}
+
+  .give__grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.25rem,2.5vw,2rem)}
+  .give__card{border:1px solid var(--line);background:#fff;padding:clamp(1.7rem,3vw,2.5rem);position:relative}
+  .give__card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--burgundy)}
+  .give__bankrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.7rem 1rem;margin-bottom:1.7rem}
+  .give__bank{white-space:nowrap}
+  .give__bank{font-family:"Fraunces",serif;font-size:1.4rem;color:var(--ink)}
+  .give__tag{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:.35rem .6rem;white-space:nowrap}
+  .give__label{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:.35rem}
+  .give__name{font-size:1rem;color:var(--ink);margin-bottom:1.4rem}
+  .give__numrow{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-top:1px solid var(--line-soft);padding-top:1.2rem}
+  .give__num{font-family:"Fraunces",serif;font-size:clamp(1.5rem,3.4vw,1.9rem);letter-spacing:.07em;color:var(--burgundy);font-variant-numeric:tabular-nums}
+  .give__copy{display:inline-flex;align-items:center;gap:.45rem;font-family:"Instrument Sans",sans-serif;font-size:.78rem;font-weight:600;color:var(--ink);background:transparent;border:1px solid var(--line);padding:.55rem .85rem;cursor:pointer;transition:border-color .2s ease,color .2s ease;white-space:nowrap}
+  .give__copy:hover{border-color:var(--ink)}
+  .give__copy.copied{color:var(--blue);border-color:var(--blue)}
+
+  /* ---------- final cta ---------- */
+  .final{background:var(--burgundy);color:var(--ivory);text-align:center}
+  .final__inner{max-width:34ch;margin:0 auto}
+  .final .eyebrow{color:var(--gold);justify-content:center}
+  .final .eyebrow::before{background:var(--gold)}
+  .final h2{font-size:clamp(2.3rem,5vw,3.6rem);color:var(--ivory);margin:1.4rem 0 1.4rem}
+  .final h2 em{font-style:italic}
+  .final p{color:rgba(250,249,246,.72);max-width:46ch;margin:0 auto 2.2rem}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--blue);color:var(--ivory);padding-block:clamp(3.5rem,6vw,5rem) 2.5rem}
+  .foot__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(2rem,5vw,4rem)}
+  .foot__brand{display:flex;gap:.9rem;margin-bottom:1.2rem}
+  .foot__brand .brand__mark{color:var(--gold)}
+  .foot__name{font-family:"Fraunces",serif;font-size:1.1rem;color:var(--ivory)}
+  .foot__sub{font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(250,249,246,.55)}
+  .foot p{color:rgba(250,249,246,.6);font-size:.9rem;max-width:34ch}
+  .foot__h{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:1.3rem}
+  .foot__list{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+  .foot__list a,.foot__list li{color:rgba(250,249,246,.75);font-size:.92rem;transition:color .2s ease}
+  .foot__list a:hover{color:var(--ivory)}
+  .foot__bottom{margin-top:clamp(3rem,5vw,4rem);padding-top:1.6rem;border-top:1px solid rgba(250,249,246,.15);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.8rem;color:rgba(250,249,246,.5)}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:920px){
+    .hero__grid,.welcome__grid,.pastor__grid,.visit__grid,.sermon__feat{grid-template-columns:1fr}
+    .hero__grid{gap:2.5rem}
+    .hero__portrait{order:-1;max-width:440px}
+    .pastor__portrait{order:-1;max-width:420px}
+    .exp__grid{gap:2rem}
+    .foot__grid{grid-template-columns:1fr 1fr}
+    .foot__brand-col{grid-column:1/-1}
+  }
+  @media (max-width:760px){
+    .nav__links,.nav__right .btn{display:none}
+    .nav__toggle{display:flex}
+    .nav.open .nav__toggle span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+    .nav.open .nav__toggle span:nth-child(2){opacity:0}
+    .nav.open .nav__toggle span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+    .mobile{display:none;flex-direction:column;gap:.2rem;padding:1rem var(--pad) 2rem;border-bottom:1px solid var(--line-soft);background:var(--ivory)}
+    .mobile.open{display:flex}
+    .mobile a{padding:.85rem 0;border-bottom:1px solid var(--line-soft);font-size:1.05rem;font-family:"Fraunces",serif}
+    .mobile .btn{margin-top:1.2rem;width:100%}
+    .strip__grid{grid-template-columns:1fr}
+    .strip__col{border-left:0;border-top:1px solid var(--line-soft)}
+    .strip__col:first-child{border-top:0}
+    .gather__grid{grid-template-columns:1fr 1fr}
+    .gather__item:nth-child(odd){border-left:0}
+    .exp__grid{grid-template-columns:1fr}
+    .recent{grid-template-columns:1fr}
+    .recent__item{border-right:0;border-bottom:1px solid rgba(250,249,246,.12);padding:1.5rem 0}
+    .recent__item:last-child{border-bottom:0}
+    .foot__grid{grid-template-columns:1fr}
+    .foot__bottom{flex-direction:column}
+    .give__grid{grid-template-columns:1fr}
+    .give__banner{flex-direction:column;align-items:flex-start}
+    .give__banner-btn{width:100%;justify-content:center}
+  }
+  @media (min-width:761px){.mobile{display:none}}
+  @media (max-width:460px){
+    .gather__grid{grid-template-columns:1fr}
+    .gather__item{border-left:0}
+    .hero__cta .btn,.visit__cta .btn{flex:1 1 auto}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap">
+    <nav class="nav" id="nav">
+      <a class="brand" href="#top" aria-label="Christ Delegates Bible Church home">
+        <svg class="brand__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" stroke="#651B32" stroke-width="1"/>
+          <path d="M20 9v22M12.5 16h15" stroke="#651B32" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="20" cy="20" r="12.5" stroke="#C9A227" stroke-width="1" opacity=".6"/>
+        </svg>
+        <span class="brand__txt">
+          <span class="brand__name">Christ Delegates</span>
+          <span class="brand__sub">Bible Church</span>
+        </span>
+      </a>
+
+      <ul class="nav__links">
+        <li><a href="#top">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#sermon">Sermons</a></li>
+        <li><a href="#experience">Events</a></li>
+        <li><a href="#visit">Contact</a></li>
+      </ul>
+
+      <div class="nav__right">
+        <a class="btn btn--primary" href="#give">Give Online</a>
+        <button class="nav__toggle" id="toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </div>
+  <div class="mobile" id="mobile">
+    <a href="#top">Home</a>
+    <a href="#about">About</a>
+    <a href="#sermon">Sermons</a>
+    <a href="#experience">Events</a>
+    <a href="#visit">Contact</a>
+    <a class="btn btn--primary" href="#give">Give Online</a>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ============ HERO ============ -->
+<section class="section hero wrap">
+  <div class="hero__grid">
+    <div class="hero__text rv">
+      <p class="hero__title">Christ Delegates Bible Church</p>
+      <p class="hero__label">Power Liberation Centre</p>
+      <h1>A place of faith, worship, and <em>transformation.</em></h1>
+      <p class="hero__copy">A welcoming community built around God's Word, genuine worship, prayer and a life transformed through Christ.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#visit">Plan Your Visit</a>
+        <a class="btn btn--ghost" href="#sermon">Watch a Service</a>
+      </div>
+    </div>
+    <div class="hero__portrait rv">
+      <div class="ph ph--portrait" role="img" aria-label="Placeholder for a congregation photograph">
+        <div class="ph__inner">
+          <svg class="ph__crest" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1"/>
+            <path d="M20 10v20M13 17h14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          <p class="ph__cap">Congregation photograph</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- schedule strip -->
+  <div class="strip rv">
+    <div class="strip__grid">
+      <div class="strip__col">
+        <p class="strip__day">Sunday</p>
+        <p class="strip__time">7:00 AM · 9:00 AM<span>Atmosphere of Power</span></p>
+      </div>
+      <div class="strip__col">
+        <p class="strip__day">Wednesday</p>
+        <p class="strip__time">5:00 PM<span>The Word</span></p>
+      </div>
+      <div class="strip__col">
+        <p class="strip__day">Friday</p>
+        <p class="strip__time">4:30 PM<span>Divine Encounter</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GIVE ONLINE ============ -->
+<section class="section give" id="give">
+  <div class="wrap">
+    <div class="give__banner rv">
+      <div class="give__banner-text">
+        <span class="give__banner-eyebrow">Giving &amp; Payment</span>
+        <h2 class="give__banner-title">For various giving &amp; payment options</h2>
+      </div>
+      <button class="give__banner-btn" type="button" data-give-open aria-haspopup="dialog" aria-controls="give-modal">
+        Give Now
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true"><path d="M1 6h13m0 0L9 1m5 5L9 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WELCOME ============ -->
+<section class="section" id="about">
+  <div class="wrap welcome__grid">
+    <div class="rv">
+      <div class="ph ph--portrait" role="img" aria-label="Placeholder for a church or pastor photograph">
+        <div class="ph__inner">
+          <svg class="ph__crest" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1"/>
+            <path d="M20 10v20M13 17h14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          <p class="ph__cap">Church photograph</p>
+        </div>
+      </div>
+    </div>
+    <div class="rv">
+      <span class="eyebrow">Welcome</span>
+      <h2>You are welcome here.</h2>
+      <p>At Christ Delegates Bible Church, we believe in the transforming power of God's Word, genuine worship, prayer and a life surrendered to Christ.</p>
+      <p>Whatever season you are in, you'll find a community that gathers with expectation — to hear the Word undiluted, to worship, and to encounter the presence of God together.</p>
+      <a class="link-more" href="#pastor">Meet Our Pastor
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true"><path d="M1 6h13m0 0L9 1m5 5L9 11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GATHERINGS ============ -->
+<section class="section gather" id="gather">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="eyebrow eyebrow--blue">Weekly Gatherings</span>
+      <h2>Gather With Us</h2>
+      <p>There is always a place for you in our weekly gatherings.</p>
+    </div>
+    <div class="gather__grid rv">
+      <div class="gather__item">
+        <p class="gather__day">Sunday</p>
+        <h3 class="gather__title">Atmosphere of Power</h3>
+        <p class="gather__time">7:00 AM · 9:00 AM</p>
+      </div>
+      <div class="gather__item">
+        <p class="gather__day">Tuesday</p>
+        <h3 class="gather__title">Counselling</h3>
+        <p class="gather__time">10:00 AM</p>
+      </div>
+      <div class="gather__item">
+        <p class="gather__day">Wednesday</p>
+        <h3 class="gather__title">The Word</h3>
+        <p class="gather__time">5:00 PM</p>
+      </div>
+      <div class="gather__item">
+        <p class="gather__day">Friday</p>
+        <h3 class="gather__title">Divine Encounter</h3>
+        <p class="gather__time">4:30 PM</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="shead rv">
+      <span class="eyebrow">What We Experience</span>
+      <h2>Experience</h2>
+      <p>Four expressions of one gathered life in Christ.</p>
+    </div>
+    <div class="exp__grid">
+      <div class="exp__item rv">
+        <div class="ph ph--wide" role="img" aria-label="Placeholder for a photograph of teaching">
+          <div class="ph__inner"><p class="ph__cap">Church photograph</p></div>
+        </div>
+        <h3 class="exp__title">The Word</h3>
+        <p class="exp__desc">Biblical teaching that builds faith and transforms lives.</p>
+      </div>
+      <div class="exp__item rv">
+        <div class="ph ph--wide" role="img" aria-label="Placeholder for a photograph of worship">
+          <div class="ph__inner"><p class="ph__cap">Church photograph</p></div>
+        </div>
+        <h3 class="exp__title">Worship &amp; Praise</h3>
+        <p class="exp__desc">A community gathered in authentic worship.</p>
+      </div>
+      <div class="exp__item rv">
+        <div class="ph ph--wide" role="img" aria-label="Placeholder for a photograph of prayer ministry">
+          <div class="ph__inner"><p class="ph__cap">Church photograph</p></div>
+        </div>
+        <h3 class="exp__title">Healing &amp; Deliverance</h3>
+        <p class="exp__desc">Prayer and ministry for those seeking restoration.</p>
+      </div>
+      <div class="exp__item rv">
+        <div class="ph ph--wide" role="img" aria-label="Placeholder for a photograph of thanksgiving">
+          <div class="ph__inner"><p class="ph__cap">Church photograph</p></div>
+        </div>
+        <h3 class="exp__title">Thanksgiving</h3>
+        <p class="exp__desc">Celebrating God's faithfulness together.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERMON ============ -->
+<section class="section sermon" id="sermon">
+  <div class="wrap">
+    <div class="sermon__feat">
+      <div class="rv">
+        <div class="ph ph--video" role="img" aria-label="Placeholder for the latest sermon video">
+          <div class="play"><span>
+            <svg width="18" height="20" viewBox="0 0 18 20" fill="currentColor" aria-hidden="true"><path d="M17 10L0 20V0l17 10z"/></svg>
+          </span></div>
+          <div class="ph__inner"><p class="ph__cap" style="margin-top:5.5rem">Sermon video</p></div>
+        </div>
+      </div>
+      <div class="sermon__meta rv">
+        <span class="eyebrow">Latest Message</span>
+        <h3>The Word Undiluted</h3>
+        <p class="sermon__by"><strong>Pastor Felix Agianrie</strong></p>
+        <p class="sermon__by">Sunday · Atmosphere of Power</p>
+        <a class="btn btn--solid-light sermon__cta" href="#">Watch Message</a>
+      </div>
+    </div>
+
+    <div class="recent rv">
+      <div class="recent__item">
+        <p class="recent__date">Recent Message</p>
+        <p class="recent__t">Divine Encounter</p>
+        <p class="recent__s">Pastor Felix Agianrie</p>
+      </div>
+      <div class="recent__item">
+        <p class="recent__date">Recent Message</p>
+        <p class="recent__t">A Life Transformed</p>
+        <p class="recent__s">Pastor Felix Agianrie</p>
+      </div>
+      <div class="recent__item">
+        <p class="recent__date">Recent Message</p>
+        <p class="recent__t">Raw Power of God</p>
+        <p class="recent__s">Pastor Felix Agianrie</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PASTOR ============ -->
+<section class="section" id="pastor">
+  <div class="wrap pastor__grid">
+    <div class="pastor__portrait rv">
+      <div class="ph ph--portrait" role="img" aria-label="Placeholder for a portrait of the Lead Pastor">
+        <div class="ph__inner">
+          <svg class="ph__crest" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1"/>
+            <path d="M20 10v20M13 17h14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          <p class="ph__cap">Pastor portrait</p>
+        </div>
+      </div>
+    </div>
+    <div class="rv">
+      <span class="eyebrow eyebrow--blue">Our Leadership</span>
+      <h2 class="pastor__name">Felix Agianrie</h2>
+      <p class="pastor__role">Lead Pastor</p>
+      <p>Pastor Felix Agianrie leads Christ Delegates Bible Church with a commitment to sound biblical teaching, genuine worship and pastoral care for the whole community.</p>
+      <p>His ministry centres on the Word undiluted — teaching that builds faith, and prayer that makes room for the presence and power of God among His people.</p>
+      <a class="link-more" href="#about">Learn More About Our Church
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true"><path d="M1 6h13m0 0L9 1m5 5L9 11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<section class="section visit" id="visit">
+  <div class="wrap visit__grid">
+    <div class="rv">
+      <span class="eyebrow">Visit Us</span>
+      <h2>We'd love to welcome you.</h2>
+      <address>
+        <strong>Christ Delegates Bible Church</strong>
+        Along Opete Road,<br>
+        opposite Deeper Life High School,<br>
+        Opete, Delta State, Nigeria.
+      </address>
+      <div class="visit__cta">
+        <a class="btn btn--primary" href="https://www.google.com/maps/search/?api=1&query=Opete+Road+Opete+Delta+State+Nigeria" target="_blank" rel="noopener">Get Directions</a>
+        <a class="btn btn--ghost" href="tel:07063730888">Call Us</a>
+        <a class="btn btn--ghost" href="https://wa.me/2347063730888" target="_blank" rel="noopener">WhatsApp Us</a>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="map">
+        <iframe title="Map showing Christ Delegates Bible Church, Opete, Delta State"
+          src="https://www.google.com/maps?q=Opete%20Road%20Opete%20Delta%20State%20Nigeria&output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="section final">
+  <div class="wrap">
+    <div class="final__inner rv">
+      <span class="eyebrow">Come and Experience</span>
+      <h2>Come and experience the transforming <em>power of God.</em></h2>
+      <p>Whether you're visiting for the first time, looking for a church family, or simply seeking a place to worship, there's a place for you here.</p>
+      <a class="btn btn--solid-light" href="#visit">Plan Your Visit</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand-col">
+        <div class="foot__brand">
+          <svg class="brand__mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="19" stroke="currentColor" stroke-width="1"/>
+            <path d="M20 9v22M12.5 16h15" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <div class="foot__name">Christ Delegates Bible Church</div>
+            <div class="foot__sub">Power Liberation Centre</div>
+          </div>
+        </div>
+        <p>A welcoming community built around God's Word, genuine worship, prayer and a life transformed through Christ.</p>
+      </div>
+
+      <div>
+        <p class="foot__h">Explore</p>
+        <ul class="foot__list">
+          <li><a href="#top">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#sermon">Sermons</a></li>
+          <li><a href="#experience">Events</a></li>
+          <li><a href="#visit">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="foot__h">Connect</p>
+        <ul class="foot__list">
+          <li><a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="#sermon">YouTube</a></li>
+          <li><a href="https://wa.me/2347063730888" target="_blank" rel="noopener">WhatsApp</a></li>
+        </ul>
+        <p class="foot__h" style="margin-top:2rem">Find Us</p>
+        <ul class="foot__list">
+          <li>Opete Road, Opete, Delta State</li>
+          <li><a href="tel:07063730888">0706 373 0888</a></li>
+          <li><a href="tel:08117621109">0811 762 1109</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot__bottom">
+      <span>© <span id="yr"></span> Christ Delegates Bible Church · Power Liberation Centre</span>
+      <span>Come and experience the raw Power of God.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ GIVING MODAL ============ -->
+<div class="give-modal" id="give-modal" role="dialog" aria-modal="true" aria-labelledby="give-modal-title" hidden>
+  <div class="give-modal__backdrop" data-give-close></div>
+  <div class="give-modal__panel">
+    <button class="give-modal__close" type="button" data-give-close aria-label="Close">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+    <span class="eyebrow">Giving &amp; Payment</span>
+    <h3 class="give-modal__title" id="give-modal-title">Church Account Details</h3>
+    <p class="give-modal__sub">Give securely by bank transfer using any of the accounts below. Tap an account number to copy it.</p>
+    <div class="give__grid">
+      <div class="give__card">
+        <div class="give__bankrow">
+          <span class="give__bank">Zenith Bank</span>
+          <span class="give__tag">Bank transfer</span>
+        </div>
+        <p class="give__label">Account Name</p>
+        <p class="give__name">Christ Delegates Bible Church</p>
+        <p class="give__label">Account Number</p>
+        <div class="give__numrow">
+          <span class="give__num">1229108476</span>
+          <button class="give__copy" type="button" data-acct="1229108476" aria-label="Copy Zenith Bank account number">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M5 15V5a2 2 0 0 1 2-2h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>Copy</span>
+          </button>
+        </div>
+      </div>
+      <div class="give__card">
+        <div class="give__bankrow">
+          <span class="give__bank">First Bank</span>
+          <span class="give__tag">Bank transfer</span>
+        </div>
+        <p class="give__label">Account Name</p>
+        <p class="give__name">Christ Delegates Bible Church</p>
+        <p class="give__label">Account Number</p>
+        <div class="give__numrow">
+          <span class="give__num">3106774258</span>
+          <button class="give__copy" type="button" data-acct="3106774258" aria-label="Copy First Bank account number">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M5 15V5a2 2 0 0 1 2-2h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>Copy</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // mobile nav
+  const nav = document.getElementById('nav');
+  const toggle = document.getElementById('toggle');
+  const mobile = document.getElementById('mobile');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    mobile.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open);
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  mobile.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open'); mobile.classList.remove('open');
+    toggle.setAttribute('aria-expanded', false);
+  }));
+
+  // giving modal
+  const giveModal = document.getElementById('give-modal');
+  const giveReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let giveLastFocus = null;
+  function openGive(){
+    giveLastFocus = document.activeElement;
+    giveModal.hidden = false;
+    requestAnimationFrame(() => giveModal.classList.add('open'));
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', onGiveKey);
+    const c = giveModal.querySelector('.give-modal__close');
+    if (c) c.focus();
+  }
+  function closeGive(){
+    giveModal.classList.remove('open');
+    document.body.style.overflow = '';
+    document.removeEventListener('keydown', onGiveKey);
+    if (giveReduce) { giveModal.hidden = true; }
+    else { setTimeout(() => { giveModal.hidden = true; }, 260); }
+    if (giveLastFocus) giveLastFocus.focus();
+  }
+  function onGiveKey(e){ if (e.key === 'Escape') closeGive(); }
+  document.querySelectorAll('[data-give-open]').forEach(b => b.addEventListener('click', openGive));
+  giveModal.querySelectorAll('[data-give-close]').forEach(b => b.addEventListener('click', closeGive));
+
+  // copy account numbers
+  document.querySelectorAll('.give__copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const num = btn.getAttribute('data-acct');
+      try { await navigator.clipboard.writeText(num); } catch (e) {}
+      const label = btn.querySelector('span');
+      const prev = label.textContent;
+      btn.classList.add('copied'); label.textContent = 'Copied';
+      setTimeout(() => { btn.classList.remove('copied'); label.textContent = prev; }, 1600);
+    });
+  });
+
+  // reveal on scroll
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+  }
+</script>
+</body>
+</html>
